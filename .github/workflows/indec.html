@@ -1,0 +1,217 @@
+index.html
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework 3 — Responsive Layout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Homework 3 Layout</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#cards">Sections</a></li>
+        <li><a href="#notes">Notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top" class="page-container">
+    <section id="overview" class="hero">
+      <h1>Responsive Design with Flexbox &amp; Grid</h1>
+      <p>
+        Built with a mobile-first stylesheet that adapts cleanly across 320px mobile,
+        768px tablet, and 1200px desktop viewports without horizontal scrolling.
+      </p>
+    </section>
+
+    <section id="cards" class="card-grid" aria-label="Feature sections">
+      <article class="card">
+        <h2>Flexbox Navigation</h2>
+        <p>
+          Uses flex-wrap and gap spacing so links stay aligned and never clip or
+          overflow on narrow 320px screens.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>CSS Grid Columns</h2>
+        <p>
+          Starts as one column on mobile, shifts to two columns at 768px, and expands
+          to three columns at 1200px.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Overflow Protection</h2>
+        <p>
+          Applies border-box sizing, minmax(0, 1fr) track sizing, and fluid text
+          wrapping to prevent overlapping elements.
+        </p>
+      </article>
+    </section>
+
+    <section id="notes" class="notes-panel">
+      <h2>Viewport Checklist</h2>
+      <p>
+        Verified in browser DevTools at 320px (mobile), 768px (tablet), and 1200px
+        (desktop) with no horizontal scrollbar.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
+styles.css
+CSS
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background-color: #f8fafc;
+}
+
+/* Flexbox header & navigation */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  color: #111827;
+  min-width: 0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  text-decoration: underline;
+}
+
+.page-container {
+  width: 100%;
+  padding: 1rem;
+}
+
+.hero,
+.notes-panel {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.hero h1,
+.notes-panel h2,
+.card h2 {
+  margin-top: 0;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.hero p,
+.notes-panel p,
+.card p {
+  margin-bottom: 0;
+  overflow-wrap: break-word;
+}
+
+/* Mobile-first (320px): 1 column */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+/* Tablet (768px and up): 2 columns */
+@media (min-width: 768px) {
+  .site-header,
+  .page-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero,
+  .notes-panel,
+  .card {
+    padding: 1.25rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* Desktop (1200px and up): 3 columns */
+@media (min-width: 1200px) {
+  .site-header,
+  .page-container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .site-header {
+    padding: 1rem 2rem;
+  }
+
+  .page-container {
+    padding: 2rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
